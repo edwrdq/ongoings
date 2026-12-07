@@ -1,0 +1,15 @@
+; The kernel32.dll functions the Windows ports import. The build scripts turn
+; this into a small import library with llvm-dlltool, so no Windows SDK or
+; MinGW install is needed to link. (On Windows with the SDK installed you can
+; link against the SDK's kernel32.lib instead.)
+LIBRARY kernel32.dll
+EXPORTS
+    GetStdHandle
+    ReadFile
+    WriteFile
+    CreateFileW
+    MultiByteToWideChar
+    GetProcessHeap
+    HeapAlloc
+    HeapReAlloc
+    ExitProcess
