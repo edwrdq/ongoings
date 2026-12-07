@@ -6,7 +6,7 @@ Shows a progress bar under the Claude Code prompt for whatever Claude is working
 ██████████░░░░░░░░░░ 2/4 · Writing tests
 ```
 
-No JavaScript: two small C++ programs, plus the status line hand-written in assembly
+No JavaScript: two small C++ programs, plus the status line hand-written(claude-written really) in assembly
 for five platforms.
 
 ## Layout
