@@ -12,6 +12,7 @@ for five platforms.
 ## Layout
 
 ```
+install.sh             installer for Linux and macOS
 src/statusline.cpp     status line command (the reference implementation)
 src/inject.cpp         UserPromptSubmit hook that asks Claude to write markers
 hooks/hooks.json       registers the hook when loaded as a plugin
@@ -27,6 +28,49 @@ tests/asm/             byte-for-byte test suite for the ports (run_tests.sh)
 2. **`ongoings-status`** is a status line command. Claude Code gives it the transcript path on stdin.
    It finds the newest `[ongoings N/M]` marker Claude wrote and prints the bar
    (cyan while working, green when finished). It prints nothing when there's no marker.
+
+## Install
+
+On Linux or macOS:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/edwrdq/ongoings/main/install.sh | bash
+```
+
+or, from a clone, `./install.sh`. Then restart Claude Code.
+
+You need a C++ compiler and python3. The installer builds both programs into
+`~/.local/share/ongoings/bin` and adds the hook and the status line to `~/.claude/settings.json`.
+It keeps your other settings and saves the previous file as `settings.json.ongoings-backup`.
+It's safe to run again to update.
+
+| Option | What it does |
+|---|---|
+| `--asm` | use the assembly status line instead of the C++ one |
+| `--force` | replace a status line you already have (otherwise the installer stops) |
+| `--uninstall` | remove the programs and their settings |
+
+With `curl`, pass options like this: `... | bash -s -- --uninstall`.
+
+### Manual install
+
+This is the way on Windows, or to run ongoings as a plugin. Use this or the installer, not both,
+or the hook runs twice. [Build](#build) first. The hook ships with the plugin. Load it with:
+
+```bash
+claude --plugin-dir /path/to/ongoings
+```
+
+Then point your status line at the second program in `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "/path/to/ongoings/bin/ongoings-status"
+  }
+}
+```
 
 ## Build
 
@@ -61,25 +105,6 @@ tests/asm/run_tests.sh
 
 It runs 55 test cases against every port that can run on the machine, and skips the rest.
 [asm/README.md](asm/README.md) explains how to test the two untested ports on a Mac and on Windows on ARM.
-
-## Install
-
-The hook ships with the plugin. Load it with:
-
-```bash
-claude --plugin-dir /path/to/ongoings
-```
-
-Then point your status line at the second program in `~/.claude/settings.json`:
-
-```json
-{
-  "statusLine": {
-    "type": "command",
-    "command": "/path/to/ongoings/bin/ongoings-status"
-  }
-}
-```
 
 ## Notes
 
